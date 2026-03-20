@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Joguinho do Amor 💖</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      background: #ffe6f0;
+    }
+
+    h1 {
+      color: #ff3399;
+    }
+
+    #gameArea {
+      position: relative;
+      width: 300px;
+      height: 300px;
+      margin: 20px auto;
+      background: white;
+      border: 2px solid #ff99cc;
+      border-radius: 10px;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 30px;
+      cursor: pointer;
+    }
+
+    #score {
+      font-size: 20px;
+      margin-top: 10px;
+    }
+
+    #message {
+      margin-top: 15px;
+      font-size: 18px;
+      color: #cc0066;
+    }
+  </style>
+</head>
+<body>
+
+<h1>💘 Pegue os corações! 💘</h1>
+<p>Amor, clica nos corações ❤️</p>
+
+<div id="gameArea"></div>
+
+<div id="score">Pontos: 0</div>
+<div id="message"></div>
+
+<script>
+  const gameArea = document.getElementById("gameArea");
+  const scoreDisplay = document.getElementById("score");
+  const messageDisplay = document.getElementById("message");
+
+  let score = 0;
+
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+
+    // posição aleatória
+    const x = Math.random() * 260;
+    const y = Math.random() * 260;
+
+    heart.style.left = x + "px";
+    heart.style.top = y + "px";
+
+    heart.onclick = () => {
+      score++;
+      scoreDisplay.innerText = "Pontos: " + score;
+      heart.remove();
+
+      if (score === 5) {
+        messageDisplay.innerText = "Você ganhou um beijo 😘";
+      }
+      if (score === 10) {
+        messageDisplay.innerText = "Te amo muito 💖";
+      }
+      if (score === 15) {
+        messageDisplay.innerText = "Você é o amor da minha vida 💍";
+      }
+    };
+
+    gameArea.appendChild(heart);
+
+    // remover sozinho depois de um tempo
+    setTimeout(() => {
+      heart.remove();
+    }, 1500);
+  }
+
+  setInterval(createHeart, 1000);
+</script>
+
+</body>
+</html>
